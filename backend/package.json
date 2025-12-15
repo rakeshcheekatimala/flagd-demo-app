@@ -1,0 +1,25 @@
+{
+  "name": "flagd-demo-backend",
+  "version": "1.0.0",
+  "description": "Backend API for flagd demo application",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "flagd",
+    "feature-flags",
+    "openfeature"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@openfeature/js-sdk": "^1.1.0",
+    "@openfeature/flagd-provider": "^0.7.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}
+

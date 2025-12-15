@@ -1,0 +1,84 @@
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "flags": {
+    "new-checkout-flow": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          { "==": [{ "var": "role" }, "admin"] },
+          "on",
+          "off"
+        ]
+      }
+    },
+    "premium-features": {
+      "state": "ENABLED",
+      "variants": {
+        "enabled": true,
+        "disabled": false
+      },
+      "defaultVariant": "disabled",
+      "targeting": {
+        "if": [
+          {
+            "or": [
+              { "==": [{ "var": "userId" }, "premium-user-123"] },
+              { "==": [{ "var": "role" }, "premium"] }
+            ]
+          },
+          "enabled",
+          "disabled"
+        ]
+      }
+    },
+    "experimental-ui": {
+      "state": "ENABLED",
+      "variants": {
+        "on": false,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "targeting": {
+        "fractional": [
+          { "var": "targetingKey" },
+          ["on", 30],
+          ["off", 70]
+        ]
+      }
+    },
+    "personalized-banner": {
+      "state": "ENABLED",
+      "variants": {
+        "welcome-premium": "Welcome back, Premium Member!",
+        "welcome-regular": "Welcome! Check out our new features.",
+        "welcome-admin": "Admin Dashboard - System Status: All Good",
+        "default": "Welcome to our platform!"
+      },
+      "defaultVariant": "default",
+      "targeting": {
+        "if": [
+          { "==": [{ "var": "role" }, "admin"] },
+          "welcome-admin",
+          {
+            "if": [
+              {
+                "or": [
+                  { "==": [{ "var": "role" }, "premium"] },
+                  { "==": [{ "var": "userId" }, "premium-user-123"] }
+                ]
+              },
+              "welcome-premium",
+              "welcome-regular"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+
